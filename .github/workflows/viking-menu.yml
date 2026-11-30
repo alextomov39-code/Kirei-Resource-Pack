@@ -1,0 +1,22 @@
+name: Viking skin panels
+on:
+  push:
+    branches: [viking-skin-grid-20261129]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        format: [75,88,97]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FMT: ${{ matrix.format }}
+        run: |
+          gh release download viking-boomeraxe-20261129 -p "Kirei-Boomeraxe-format-$FMT.zip" -p "boomeraxe-hash-$FMT.txt"
+          mv "Kirei-Boomeraxe-format-$FMT.zip" "Kirei-VikingMenu-format-$FMT.zip"
+          python viking-menu.py "$FMT" "$(cat boomeraxe-hash-$FMT.txt)"
+          gh release upload viking-skin-grid-20261129 "Kirei-VikingMenu-format-$FMT.zip" "viking-menu-$FMT.sha1"
