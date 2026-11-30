@@ -1,0 +1,25 @@
+name: Boomeraxe packs
+on:
+  push:
+    branches: [viking-boomeraxe-20261129]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        format: [34,42,46,55,63,64,69,75,88,97]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download current pack and add Viking model
+        env:
+          FMT: ${{ matrix.format }}
+        run: |
+          curl --retry 4 -fsSL "$(jq -r --arg f "$FMT" '.[$f].url' boomeraxe-inputs.json)" -o base.zip
+          python boomeraxe-build.py "$FMT"
+      - name: Stage verified pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload viking-boomeraxe-20261129 Kirei-Boomeraxe-format-*.zip boomeraxe-hash-*.txt
