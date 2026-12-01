@@ -1,0 +1,20 @@
+name: Dragon Firestorm sounds
+on:
+  push:
+    branches: [dragon-firestorm-sound-20261201]
+permissions:
+  contents: write
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        format: [34,42,46,55,63,64,69,75,88,97]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          FMT: ${{ matrix.format }}
+        run: |
+          python pack.py "$FMT"
+          gh release upload dragon-firestorm-sound-20261201 "Kirei-Firestorm-format-$FMT.zip"
