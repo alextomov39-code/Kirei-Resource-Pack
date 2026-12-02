@@ -1,7 +1,7 @@
-name: Explorer cannon sounds
+name: Match sounds
 on:
   push:
-    branches: [explorer-cannon-smooth-20261201]
+    branches: [match-audio-20261201]
 permissions:
   contents: write
 jobs:
@@ -9,12 +9,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        format: [34,42,46,55,63,64,69,75,88,97]
+        format: ["d123ce4e799d997f8e73cd36ee882eb087bcb160", "b42063e03a0cda48aea0c8a35c13f075d53ed051", "d15711d564c5243b9386b211145f4491a25230db", "ff4be6814b94b1e6a859003930f931ed409c72f1", "8ff41ff5e70db616a7509c15b6c4a49e53759ddc", "52566f43376a14f47e55b8d8f62b6864df793377", "d2c21858d5e7f13f64e136a31fe9d1d07460e6a3", "48d8b89171a22658648f5f65a3ee1435ce1bd0c2", "3242b61a9a833204cd7a0d7e1a4cdad503276ba2", "d9c386acbaaa27415597bba920c658e1f7a98e3b", "f680666c27c470d83251f10aefe8ea7464c5fff5", "9854ed59f6763403b8a8409a314d89ff37be02a5", "907ed86944faef731a99d32c9740f845706e0103", "8ac85c6a015a51853cbb2899469fa221152477eb", "00a46e0e68de4c7bdffd174e316b911df3e1e1f4", "ca603f661f0b55564bf43acca37f38ef260150a0", "03df6b484c98427641b5b80e34c29e5c64a3fbe1", "b2e2039b00dacbf326efef05166d1299d5ecb9b2", "367bf20a46487886ed6ac2ccbbd2ca98dba676ee", "0df3d7c2f4b35247a0fea81f433c2859db8e8236", "cc1e093692af280ccbd9e560e0cdca479b8848f8"]
     steps:
       - uses: actions/checkout@v4
       - env:
           GH_TOKEN: ${{ github.token }}
           FMT: ${{ matrix.format }}
         run: |
-          python cannon.py "$FMT"
-          gh release upload explorer-cannon-smooth-20261201 "Kirei-Cannon-format-$FMT.zip"
+          python match.py "$FMT"
+          gh release upload match-audio-20261201 "Kirei-Match-$FMT.zip" "sha1-$FMT.txt"
