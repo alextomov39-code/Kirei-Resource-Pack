@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-ribbon-books-20261202]
+    branches: [mw-class-folios-20261202]
 permissions:
   contents: write
 jobs:
