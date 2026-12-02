@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-bookmarks-20261202]
+    branches: [mw-right-bookmarks-20261202]
 permissions:
   contents: write
 jobs:
