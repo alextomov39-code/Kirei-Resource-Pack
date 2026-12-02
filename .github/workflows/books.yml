@@ -1,0 +1,18 @@
+name: Build illustrated books
+on:
+  push:
+    branches: [kirei-class-books-20261201]
+permissions:
+  contents: write
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        baseline: ["07e508cd85b53620c0b213e17929bc26668636eb","dba19fb91ee6c28e1b1906b47aa034dbe78a93b9","ec601b1e693b1be7260d1fa07c4e210ebee8a5a5","e343dfecf3d64d77487ad9a419069b4cd8733db3","85b9feedf09bc9366fcb192fe0a71819cf9666e7","59bd8b31026db05717581111c8d929c3ed826974","44a784adf39c4630300abf3310171215d77dc7cd"]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE: ${{ matrix.baseline }}
+        run: python books.py "$BASELINE"
