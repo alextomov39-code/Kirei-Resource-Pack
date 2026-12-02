@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-field-guide-tabs-20261202]
+    branches: [mw-field-guide-tabs-20261202b]
 permissions:
   contents: write
 jobs:
