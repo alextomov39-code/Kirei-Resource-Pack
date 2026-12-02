@@ -1,0 +1,18 @@
+name: Build illustrated books
+on:
+  push:
+    branches: [mw-field-guide-hd-20261201]
+permissions:
+  contents: write
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        baseline: ["0a384e8c6d36b756cdea1559196f551118268834", "0fdf8acea53795ddb1d155d6bda81035c267bff8", "babdabb1d2d2ed24f88c74db991b3f69f935daa1", "4fc6575702191285a91b6e20e4d75dba6b7bc20f"]
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BASELINE: ${{ matrix.baseline }}
+        run: python books.py "$BASELINE"
