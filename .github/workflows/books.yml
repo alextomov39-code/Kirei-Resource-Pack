@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-skill-plates-20261202]
+    branches: [mw-info-folio-20261202]
 permissions:
   contents: write
 jobs:
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        baseline: ["0d992faceccd4a961de37b46eda05a4d0ff99403", "46e328082f334b1e80a6aee735099e859e10fdcb", "5a9621beaddf1e59659672479f6931478d0b1974", "b2df8711a709f664aff1b57db7670825b9bd4ca2"]
+        baseline: ["bd65f15a963894d97e9a41f62c6f9f7a1cb43fd0", "a7553f5443bfda2cc6cebed4655de986fd94da37", "37febb7e48a6615035e206ff2b9384081330aa19", "1918c5fbdc47509753d0e05663a31097c81255b1"]
     steps:
       - uses: actions/checkout@v4
       - env:
