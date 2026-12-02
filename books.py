@@ -17,5 +17,5 @@ with ZipFile(target,'a') as out,ZipFile('books.zip') as overlay:
             info=ZipInfo(n);info.create_system=0
             out.writestr(info,overlay.read(n))
 assert digest(target,'sha1')==entry['expected']
-subprocess.run(['gh','release','upload','mw-right-bookmarks-20261202','-R',repo,str(target)],check=True)
+subprocess.run(['gh','release','upload','mw-ribbon-books-20261202','-R',repo,str(target)],check=True)
 
