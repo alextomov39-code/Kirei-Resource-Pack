@@ -14,6 +14,8 @@ with ZipFile(target,'a') as out,ZipFile('books.zip') as overlay:
     for n in overlay.namelist():
         if n.startswith('assets/'):
             assert n not in out.NameToInfo
-            out.writestr(ZipInfo(n),overlay.read(n))
+            info=ZipInfo(n);info.create_system=0
+            out.writestr(info,overlay.read(n))
 assert digest(target,'sha1')==entry['expected']
 subprocess.run(['gh','release','upload','kirei-class-books-20261201','-R',repo,str(target)],check=True)
+
