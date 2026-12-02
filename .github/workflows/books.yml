@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-painted-folios-20261202]
+    branches: [mw-skill-plates-20261202]
 permissions:
   contents: write
 jobs:
