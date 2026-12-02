@@ -1,7 +1,7 @@
 name: Build illustrated books
 on:
   push:
-    branches: [mw-field-guide-typeset-20261201]
+    branches: [mw-field-guide-tabs-20261202]
 permissions:
   contents: write
 jobs:
@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        baseline: ["0a384e8c6d36b756cdea1559196f551118268834", "0fdf8acea53795ddb1d155d6bda81035c267bff8", "babdabb1d2d2ed24f88c74db991b3f69f935daa1", "4fc6575702191285a91b6e20e4d75dba6b7bc20f"]
+        baseline: ["0d992faceccd4a961de37b46eda05a4d0ff99403", "46e328082f334b1e80a6aee735099e859e10fdcb", "5a9621beaddf1e59659672479f6931478d0b1974", "b2df8711a709f664aff1b57db7670825b9bd4ca2"]
     steps:
       - uses: actions/checkout@v4
       - env:
